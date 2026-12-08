@@ -76,3 +76,35 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+## 双窗草稿冲突与离线恢复（/desk）
+
+手机桌面图标（独立 PWA 窗口）与浏览器标签交替编辑同一份原观察（如西闸 P12）时，旧窗口离开前台
+（`pagehide` / `visibilitychange`）曾用内存旧快照整键覆盖共享草稿，导致回显停在旧笔记、恢复入口
+看不到补记、导出内容对不上。`public/desk/` 现按「稳定片段 + 并集合并 + 幂等确认」修复：
+
+- 每次保存只 upsert 带 `id` / `revision` / `updatedAt` 的版本片段（原草稿、图标补记、网页雨后复查等），
+  离开前台保存保留原时点 `createdAt` 与作者 `author`；存储提交前再与磁盘做并集合并，旧快照无法删除新片段。
+- 同一原观察绑定同一点位，跨点位内容直接拒绝并记录 `cross-point` 审计事件。
+- 恢复入口（`#recovery-panel`）列出冲突版本与覆盖审计：可「合并两版并共同提交复查」生成一份带完整出处的
+  合并笔记；也可「先确认雨后复查（保留现场时间）」，再把补记交值班员作为关联材料续办。
+- 确认按 `confirmKey`（同一轮合并为 `round:<点位>|<日期>`，单版本为 `<kind>:<片段id>`）幂等写入
+  IndexedDB `field-notebook-v1/observations`，重复确认只保留一条本机日志；确认先落 IndexedDB 再提交
+  恢复状态，不会出现「显示已同步却未保存」。
+- 覆盖事件保留肇事窗口、时间与丢失版本，可在审计区「定位那次覆盖」并高亮对应片段；离线重开后，
+  已确认记录与待续办补记分别可继续。
+- 确认记录会镜像到 `flood-control-patrol:entries` 的 `patrol` / `draft`，使 Vue 端
+  「巡检记录」「离线草稿」页面与 CSV 导出和 /desk 本机日志事实一致。
+- 页面暴露 `window.FieldNotebook`（`seedP12()` 可载入西闸 P12 标准冲突现场，也可用
+  `/desk/index.html?seed=p12&channel=icon` 直接进入）。
+
+纯业务规则在 `frontend/public/desk/recovery-core.js`（无 DOM 依赖），控制器在
+`frontend/public/desk/recovery.js`。规则测试：
+
+```bash
+cd frontend
+npm test            # vitest run，含 tests/field-recovery.test.ts（33 项）
+```
+
+端到端验证脚本（Playwright + 本地 Chromium）位于验证环境，覆盖两条处置路径、双窗实时同步、
+pagehide 双窗覆盖回归、JSON/CSV 导出与生产构建预览。

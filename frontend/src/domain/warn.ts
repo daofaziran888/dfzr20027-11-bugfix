@@ -24,8 +24,8 @@ export function actionTarget(action: string): string | undefined {
 
 /** 气象预警联动装备准备建议 */
 export function equipmentRecommendations(warnEntry: EntryRow): { type: string; suggestion: string; priority: string }[] {
-  const type = warnEntry["预警类型"] || ''
-  const level = warnEntry["预警等级"] || ''
+  const type = String(warnEntry["预警类型"] ?? '')
+  const level = String(warnEntry["预警等级"] ?? '')
   const recommendations: { type: string; suggestion: string; priority: string }[] = []
 
   if (type.includes("暴雨") || type.includes("台风")) {

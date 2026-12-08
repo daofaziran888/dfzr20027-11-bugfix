@@ -151,3 +151,240 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* ===== 恢复入口 / 冲突版本 / 审计 ===== */
+h3 {
+  font-size: 16px;
+  margin: 22px 0 10px;
+}
+.obs-picker {
+  margin-top: 4px;
+}
+.obs-picker select {
+  margin-top: 4px;
+}
+.recovery-head-controls {
+  justify-content: space-between;
+}
+.recovery-head-controls h2 {
+  margin: 0;
+}
+.recovery-banner {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  background: #edf2ef;
+  color: var(--ink);
+}
+.recovery-banner.banner-warn {
+  background: #fdf3e7;
+  border-color: #e3b583;
+  color: #8a4b12;
+}
+.recovery-banner.banner-ok {
+  background: #e8f4ee;
+  border-color: #9cc7b4;
+  color: #166554;
+}
+.recovery-banner.banner-info {
+  background: #eef3f6;
+  border-color: #b7cbd6;
+  color: #274b5c;
+}
+.echo-notice {
+  background: #fdf3e7;
+  border: 1px solid #e3b583;
+  color: #8a4b12;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.recovery-summary {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.obs-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.obs-meta,
+.version-meta {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 4px 0;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge-warn {
+  background: #f6e2c8;
+  color: #8a4b12;
+  border-color: #e3b583;
+}
+.badge-ok {
+  background: #dcefe6;
+  color: #166554;
+  border-color: #9cc7b4;
+}
+.badge-info {
+  background: #e2ebf0;
+  color: #274b5c;
+  border-color: #b7cbd6;
+}
+.badge-muted {
+  background: #edf2ef;
+  color: var(--muted);
+  border-color: var(--line);
+}
+.version-list,
+.confirmed-list,
+.audit-list {
+  display: grid;
+  gap: 12px;
+}
+.version-card,
+.confirmed-card,
+.incident-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fbfdfb;
+}
+.version-card.state-pending {
+  border-left: 4px solid #bc7223;
+}
+.version-card.state-handed-off {
+  border-left: 4px solid #2f6f8f;
+  background: #f6fafc;
+}
+.version-card.state-merged {
+  border-left: 4px solid #166554;
+}
+.version-card.highlight {
+  outline: 3px solid #bc7223;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(188, 114, 35, 0.18);
+}
+.version-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.version-note,
+.log-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+.version-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.link-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.link-btn:hover {
+  background: #edf2ef;
+}
+.recovery-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 14px 0 6px;
+}
+.recovery-actions button {
+  flex: 1 1 220px;
+}
+.duty-input {
+  flex: 0 1 180px;
+  margin: 0;
+}
+.duty-input input {
+  margin-top: 4px;
+  min-height: 44px;
+}
+.confirmed-card {
+  border-left: 4px solid var(--accent);
+  background: #f4f9f6;
+}
+.incident-card {
+  border-left: 4px solid #a22b28;
+  background: #fdf7f6;
+}
+.incident-stale {
+  background: #f3e2e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #7a201e;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.lost-list {
+  margin: 6px 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.incident-detail {
+  margin-top: 12px;
+}
+.incident-detail-box {
+  border: 2px solid #bc7223;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #fffaf3;
+}
+.incident-detail-box h4 {
+  margin: 0 0 8px;
+  color: #8a4b12;
+}
+.empty-inline {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0;
+}
+.log-note {
+  font-size: 15px;
+}
+#items article .link-btn {
+  margin-top: 6px;
+}
+@media (max-width: 520px) {
+  .recovery-actions button,
+  .duty-input {
+    flex-basis: 100%;
+  }
+  .recovery-head-controls {
+    align-items: stretch;
+  }
+  .recovery-head-controls button {
+    flex: 1 1 auto;
+  }
+}

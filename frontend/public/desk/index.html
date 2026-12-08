@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>防汛装备检查记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/warehouse">业务模块</a><h1>防汛装备检查记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
+</head>
+<body><main><header><a href="/warehouse">业务模块</a><h1>防汛装备检查记录助手</h1><p>用手机记录点位与观察。桌面图标与浏览器标签交替使用时，两份未确认内容会在恢复入口合并或分别续办；离线重开数据仍在。</p></header>
+<output id="status" aria-live="polite"></output>
+<section>
   <h2>现场观察</h2>
   <form id="form">
     <label
@@ -11,22 +13,71 @@
         required
         maxlength="80"
         autocomplete="off"
-        placeholder="例如：南坡二号样点" /></label
+        data-testid="field-site"
+        placeholder="例如：西闸 P12 节制闸" /></label
     ><label
-      >观察笔记<textarea id="note" required maxlength="3000"></textarea>
+      >巡检员（同一录入人）<input
+        id="author"
+        maxlength="40"
+        autocomplete="off"
+        data-testid="field-author"
+        placeholder="例如：何涛" /></label
+    ><label
+      >现场时间<input
+        id="observed-at"
+        type="datetime-local"
+        data-testid="field-observed-at" /></label
+    ><label
+      >观察笔记<textarea id="note" required maxlength="3000" data-testid="field-note"></textarea>
     </label>
+    <p id="echo-notice" class="echo-notice" data-testid="echo-notice" hidden></p>
     <div class="controls">
       <button id="locate" class="secondary" type="button">记录当前位置</button
+      ><button id="echo-apply" class="secondary" type="button" data-testid="echo-apply" hidden>应用最新回显</button
       ><small id="location"></small>
     </div>
-    <p><button>保存到本机</button></p>
+    <p><button type="submit" data-testid="save-form">保存观察并写入本机日志</button></p>
   </form>
 </section>
+
+<section id="recovery-panel" data-testid="recovery-panel" aria-labelledby="recovery-title">
+  <div class="controls recovery-head-controls">
+    <h2 id="recovery-title">恢复入口 · 原观察核对</h2>
+    <button id="seed-scenario" class="secondary" type="button" data-testid="seed-p12">载入西闸 P12 冲突现场</button>
+    <button id="reset-recovery" class="secondary" type="button" data-testid="reset-recovery">清空恢复数据</button>
+  </div>
+  <label class="obs-picker"
+    >选择原观察<select id="observation-select" data-testid="observation-select"></select></label
+  >
+  <p id="recovery-banner" class="recovery-banner" data-testid="recovery-banner" role="status"></p>
+  <div id="recovery-summary" class="recovery-summary" data-testid="recovery-summary"></div>
+
+  <h3>尚未确认的版本（图标补记 / 网页复查）</h3>
+  <div id="conflict-list" class="version-list" data-testid="conflict-list"></div>
+
+  <div class="recovery-actions">
+    <button id="merge-confirm" class="btn primary" type="button" data-testid="merge-confirm">合并两版并共同提交复查</button>
+    <button id="confirm-recheck" class="secondary" type="button" data-testid="confirm-recheck">先确认雨后复查（保留现场时间）</button>
+    <label class="duty-input"
+      >值班员<input id="duty-officer" maxlength="20" data-testid="duty-officer" value="陈水根" /></label
+    >
+    <button id="handoff-supplement" class="secondary" type="button" data-testid="handoff-supplement">补记交值班员作为关联材料续办</button>
+    <button id="locate-overwrite" class="secondary" type="button" data-testid="locate-overwrite">定位那次覆盖</button>
+  </div>
+
+  <h3>已确认的本机日志（只认真实确认的原记录）</h3>
+  <div id="confirmed-list" class="confirmed-list" data-testid="confirmed-list"></div>
+
+  <h3>覆盖定位与操作审计</h3>
+  <div id="audit-list" class="audit-list" data-testid="audit-list"></div>
+  <div id="incident-detail" class="incident-detail"></div>
+</section>
+
 <section>
   <div class="controls">
     <h2>本机日志</h2>
-    <button id="export" class="secondary">导出日志</button>
+    <button id="export" class="secondary" data-testid="export-log">导出日志</button>
   </div>
-  <div id="items"></div>
+  <div id="items" data-testid="log-items"></div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>
